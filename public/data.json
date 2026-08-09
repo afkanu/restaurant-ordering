@@ -1,0 +1,48 @@
+{
+  "restaurant": {
+    "name": "My Restaurant",
+    "tagline": "Delicious Food Delivered to Your Table",
+    "phone": "+977-1-XXXXXXX",
+    "address": "Kathmandu, Nepal",
+    "currency": "NPR",
+    "currencySymbol": "Rs.",
+    "taxPercent": 13,
+    "deliveryFee": 50,
+    "minimumOrder": 200
+  },
+  "categories": [
+    {"id": "cat1", "name": "Appetizers", "icon": "🥟", "order": 1},
+    {"id": "cat2", "name": "Main Course", "icon": "🍛", "order": 2},
+    {"id": "cat3", "name": "Beverages", "icon": "🥤", "order": 3},
+    {"id": "cat4", "name": "Desserts", "icon": "🍰", "order": 4}
+  ],
+  "menu": [
+    {"id": "item1", "categoryId": "cat1", "name": "Chicken Momos", "description": "Steamed dumplings with minced chicken and spices", "price": 250, "image": "https://images.unsplash.com/photo-1614259062876-58375da3039e?w=400", "veg": false, "popular": true, "available": true},
+    {"id": "item2", "categoryId": "cat1", "name": "Veg Momos", "description": "Steamed dumplings with mixed vegetables", "price": 200, "image": "https://images.unsplash.com/photo-1614259062876-58375da3039e?w=400", "veg": true, "popular": true, "available": true},
+    {"id": "item3", "categoryId": "cat1", "name": "Chicken Chili", "description": "Crispy chicken tossed in spicy sauce", "price": 350, "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400", "veg": false, "popular": false, "available": true},
+    {"id": "item4", "categoryId": "cat2", "name": "Chicken Biryani", "description": "Fragrant basmati rice with tender chicken", "price": 450, "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400", "veg": false, "popular": true, "available": true},
+    {"id": "item5", "categoryId": "cat2", "name": "Veg Fried Rice", "description": "Wok-tossed rice with fresh vegetables", "price": 300, "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400", "veg": true, "popular": false, "available": true},
+    {"id": "item6", "categoryId": "cat2", "name": "Butter Naan", "description": "Soft flatbread brushed with butter", "price": 80, "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400", "veg": true, "popular": false, "available": true},
+    {"id": "item7", "categoryId": "cat3", "name": "Mango Lassi", "description": "Sweet yogurt drink with mango pulp", "price": 150, "image": "https://images.unsplash.com/photo-1626176492823-2a1f2f9c1c2b?w=400", "veg": true, "popular": true, "available": true},
+    {"id": "item8", "categoryId": "cat3", "name": "Masala Chai", "description": "Spiced Indian tea with milk", "price": 80, "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400", "veg": true, "popular": false, "available": true},
+    {"id": "item9", "categoryId": "cat3", "name": "Coke/Sprite", "description": "Chilled soft drinks", "price": 60, "image": "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400", "veg": true, "popular": false, "available": true},
+    {"id": "item10", "categoryId": "cat4", "name": "Gulab Jamun", "description": "Deep-fried milk solids in sugar syrup", "price": 120, "image": "https://images.unsplash.com/photo-1589491985590-6b7a0f1a3f2c?w=400", "veg": true, "popular": true, "available": true},
+    {"id": "item11", "categoryId": "cat4", "name": "Ice Cream", "description": "Vanilla/Chocolate/Strawberry", "price": 180, "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400", "veg": true, "popular": false, "available": true}
+  ],
+  "tables": [
+    {"id": "T1", "name": "Table 1", "capacity": 4},
+    {"id": "T2", "name": "Table 2", "capacity": 4},
+    {"id": "T3", "name": "Table 3", "capacity": 6},
+    {"id": "T4", "name": "Table 4", "capacity": 2},
+    {"id": "T5", "name": "Table 5", "capacity": 8}
+  ],
+  "paymentMethods": [
+    {"id": "esewa", "name": "eSewa", "type": "digital", "enabled": true, "config": {"merchantId": "YOUR_ESEWA_MERCHANT_ID", "secretKey": "YOUR_ESEWA_SECRET_KEY"}},
+    {"id": "fonepay", "name": "Fonepay", "type": "digital", "enabled": true, "config": {"merchantId": "YOUR_FONEPAY_MERCHANT_ID", "secretKey": "YOUR_FONEPAY_SECRET_KEY"}},
+    {"id": "cod", "name": "Cash on Delivery", "type": "offline", "enabled": true, "config": {}}
+  ],
+  "admin": {
+    "username": "admin",
+    "passwordHash": "$2a$10$8K1p/a0dL1LXMIgoEDFrwO.5W5nN8vY7J6zQ5uU8Y3xK2vP1Q2w3e"
+  }
+}

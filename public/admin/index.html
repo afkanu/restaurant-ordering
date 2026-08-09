@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - My Restaurant</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="admin-body">
+  <div id="loginScreen" class="admin-login">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <h1>Admin Panel</h1>
+        <p>Sign in to manage your restaurant</p>
+      </div>
+      <form id="loginForm" class="admin-login-form">
+        <div class="admin-form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        <div class="admin-form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+      <div class="admin-login-footer">Default: admin / admin123</div>
+    </div>
+  </div>
+
+  <div id="adminApp" style="display: none;">
+    <header class="admin-header">
+      <div class="container admin-header-content">
+        <h1 class="admin-title">🍽️ Restaurant Admin</h1>
+        <nav class="admin-nav">
+          <button class="admin-nav-btn active" data-section="dashboard">Dashboard</button>
+          <button class="admin-nav-btn" data-section="menu">Menu</button>
+          <button class="admin-nav-btn" data-section="orders">Orders</button>
+          <button class="admin-nav-btn" data-section="tables">Tables & QR</button>
+          <button class="admin-nav-btn" data-section="settings">Settings</button>
+          <button class="admin-nav-btn" id="logoutBtn">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Dashboard -->
+      <section id="dashboardSection" class="admin-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info"><h3 id="statOrders">0</h3><p>Total Orders</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info"><h3 id="statRevenue">Rs. 0</h3><p>Revenue</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-info"><h3 id="statMenuItems">0</div><p>Menu Items</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info"><h3 id="statPending">0</h3><p>Pending Orders</p></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h2 class="admin-card-title">Recent Orders</h2></div>
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Table</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Time</th><th>Actions</th></tr></thead>
+            <tbody id="recentOrdersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Menu Management -->
+      <section id="menuSection" class="admin-section">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Menu Items</h2>
+            <button class="btn btn-primary" id="addMenuItemBtn">+ Add Item</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Type</th><th>Popular</th><th>Available</th><th>Actions</th></tr></thead>
+            <tbody id="menuTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Management -->
+      <section id="ordersSection" class="admin-section">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">All Orders</h2>
+            <select id="orderStatusFilter" class="admin-form-group" style="width: auto; margin: 0;">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Table</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Time</th><th>Actions</th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tables & QR -->
+      <section id="tablesSection" class="admin-section">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Tables & QR Codes</h2>
+            <button class="btn btn-primary" id="addTableBtn">+ Add Table</button>
+          </div>
+          <div id="tablesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settingsSection" class="admin-section">
+        <div class="admin-card">
+          <div class="admin-card-header"><h2 class="admin-card-title">Restaurant Info</h2></div>
+          <form id="restaurantForm" class="admin-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Name</label><input type="text" name="name" required></div>
+              <div class="admin-form-group"><label>Tagline</label><input type="text" name="tagline"></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Phone</label><input type="tel" name="phone"></div>
+              <div class="admin-form-group"><label>Address</label><input type="text" name="address"></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Currency Symbol</label><input type="text" name="currencySymbol" maxlength="5"></div>
+              <div class="admin-form-group"><label>Tax %</label><input type="number" name="taxPercent" min="0" max="100" step="0.1"></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Delivery Fee</label><input type="number" name="deliveryFee" min="0"></div>
+              <div class="admin-form-group"><label>Minimum Order</label><input type="number" name="minimumOrder" min="0"></div>
+            </div>
+            <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Save Changes</button></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header"><h2 class="admin-card-title">Payment Settings</h2></div>
+          <div id="paymentSettings"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header"><h2 class="admin-card-title">Categories</h2></div>
+          <table class="admin-table">
+            <thead><tr><th>Icon</th><th>Name</th><th>Order</th><th>Actions</th></tr></thead>
+            <tbody id="categoriesTable"></tbody>
+          </table>
+          <div class="admin-form-actions" style="margin-top: 1rem;"><button class="btn btn-primary" id="addCategoryBtn">+ Add Category</button></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header"><h2 class="admin-card-title">Change Admin Password</h2></div>
+          <form id="passwordForm" class="admin-form">
+            <div class="admin-form-group"><label>Current Password</label><input type="password" name="currentPassword" required></div>
+            <div class="admin-form-group"><label>New Password</label><input type="password" name="newPassword" required minlength="6"></div>
+            <div class="admin-form-group"><label>Confirm New Password</label><input type="password" name="confirmPassword" required></div>
+            <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Update Password</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="itemModal" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h3 id="itemModalTitle">Add Menu Item</h3><button class="modal-close" id="itemModalClose">✕</button></div>
+      <form id="itemForm" class="admin-form">
+        <input type="hidden" name="id" id="itemId">
+        <div class="admin-form-group"><label>Name *</label><input type="text" name="name" required></div>
+        <div class="admin-form-group"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+        <div class="admin-form-row">
+          <div class="admin-form-group"><label>Category *</label><select name="categoryId" id="itemCategory" required></select></div>
+          <div class="admin-form-group"><label>Price *</label><input type="number" name="price" min="0" required></div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group"><label>Image URL</label><input type="url" name="image" placeholder="https://..."></div>
+          <div class="admin-form-group">
+            <label>Type</label>
+            <select name="veg"><option value="true">Vegetarian</option><option value="false">Non-Vegetarian</option></select>
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group"><label><input type="checkbox" name="popular"> Popular</label></div>
+          <div class="admin-form-group"><label><input type="checkbox" name="available" checked> Available</label></div>
+        </div>
+        <div class="admin-form-actions"><button type="button" class="btn btn-secondary" id="itemCancelBtn">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="tableModal" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h3 id="tableModalTitle">Add Table</h3><button class="modal-close" id="tableModalClose">✕</button></div>
+      <form id="tableForm" class="admin-form">
+        <input type="hidden" name="id" id="tableId">
+        <div class="admin-form-group"><label>Table Name *</label><input type="text" name="name" required placeholder="e.g., Table 1"></div>
+        <div class="admin-form-group"><label>Capacity *</label><input type="number" name="capacity" min="1" max="20" required></div>
+        <div class="admin-form-actions"><button type="button" class="btn btn-secondary" id="tableCancelBtn">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="categoryModal" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h3 id="categoryModalTitle">Add Category</h3><button class="modal-close" id="categoryModalClose">✕</button></div>
+      <form id="categoryForm" class="admin-form">
+        <input type="hidden" name="id" id="categoryId">
+        <div class="admin-form-group"><label>Name *</label><input type="text" name="name" required></div>
+        <div class="admin-form-group"><label>Icon (emoji) *</label><input type="text" name="icon" maxlength="2" required placeholder="🍛"></div>
+        <div class="admin-form-group"><label>Display Order</label><input type="number" name="order" min="1" value="1"></div>
+        <div class="admin-form-actions"><button type="button" class="btn btn-secondary" id="categoryCancelBtn">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="orderDetailModal" class="order-detail-modal" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h3>Order Details</h3><button class="modal-close" id="orderDetailClose">✕</button></div>
+      <div class="admin-form" id="orderDetailContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="qrModal" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h3>Table QR Code</h3><button class="modal-close" id="qrModalClose">✕</button></div>
+      <div class="admin-form" style="text-align: center;">
+        <h4 id="qrTableName"></h4>
+        <div id="qrCodeImage" style="margin: 1rem auto;"></div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Scan to open menu for this table</p>
+        <button class="btn btn-primary" id="downloadQrBtn" style="margin-top: 1rem;">Download QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/admin.js"></script>
+</body>
+</html>
